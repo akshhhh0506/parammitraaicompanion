@@ -9,6 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        nav: "justify-start rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground shadow-none",
+        selected: "justify-start rounded-lg bg-secondary text-secondary-foreground shadow-none",
+        microphone:
+          "rounded-full bg-primary text-primary-foreground shadow-none hover:bg-primary/90",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
@@ -22,6 +26,8 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
+        "icon-sm": "size-8 p-0",
+        microphone: "size-20 p-0 [&_svg]:size-7",
       },
     },
     defaultVariants: {

@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Companion architecture
+- Keep preferences and temporary chat messages in the root companion context, never browser storage; this release has no account persistence.
+- Use route-derived conversation IDs for separate chats and the reserved ongoing ID for the everyday conversation; this isolates transcripts while preserving navigation.
+- Use the complete Live hook and relay lifecycle for voice, and Gateway Responses streaming for typed input; media cleanup and credentials must remain server-safe.
+- Centralize preference validation and companion safety instructions in the browser-safe companion module so voice and text follow the same rules.
+- Keep pending user prompts in memory rather than URL search parameters, because personal thoughts must not leak into browser history or URLs.
+- Exclude platform-generated integration and model-contract files from lint instead of editing their generated declarations; lint all application code normally.
